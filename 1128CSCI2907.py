@@ -1,0 +1,51 @@
+# Washington and Lee University Panhellenic Council Formal Recruitment Open House Round Scheduler
+# Lela Ganske and Gaby White
+
+import pulp as plp
+import itertools
+import csv
+
+# Input should be a csv of information on potential new members where the first column is a unique Council ID
+# We should change this to whatever you're actually going to upload to it, just a list of names with IDs?
+
+source = open("PNM_Schedules_2026_Edited.csv", 'r', newline = "")
+file = csv.reader(source)
+next(file)
+
+council_ids = [i for i in range(sum(1 for row in file))]
+houses = [i for i in range(1,7)] # At some point we need to specify which numbers correlate to which houses
+parties = [i for i in range(7)] # For the Open House round, there are six parties
+
+matches = list(itertools.product(council_ids, houses)) # List of each combination of potential new member and house
+
+prob = plp.LpProblem("Open_House_Scheduler", plp.LpMaximize)
+
+vars = prob.add_variable_dict("x", (matches, parties), cat=plp.LpBinary)
+
+# PNM does not visit any house more than once
+for pnm, house in matches :                                                 # For every match
+    one_house_all_parties  = [vars[(pnm,house),party] for party in parties] # A list of variables of that match at every round
+    prob.addConstraint(plp.lpSum(one_house_all_parties) == 1)               # The sum of that list equals 1
+
+# PNM does not visit more than one house at a time
+for pnm in council_ids :
+    for party in parties :
+        all_houses_one_party = [vars[(pnm,house),party] for house in houses]
+        prob.addConstraint(plp.lpSum(all_houses_one_party) == 1)
+
+# The number of PNMS at each house in each party is at most 40
+for party in parties:
+    for house in houses:
+        all_pnms_one_house_one_party = [vars[(pnm,house),party] for pnm in council_ids]
+        prob.addConstraint(plp.lpSum(all_pnms_one_house_one_party) <= 40)
+
+prob.solve()
+
+with open("Scheduled_Open_House_1.0", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Council ID", "Party 1", "Party 2", "Party 3", "Party 4", "Party 5", "Party 6"])
+    for (pnm,house), party in vars:
+        if vars[(pnm,house), party].varValue > 0.5:
+            pass
+
+source.close()
