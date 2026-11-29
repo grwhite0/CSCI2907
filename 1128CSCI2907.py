@@ -12,9 +12,11 @@ source = open("PNM_Schedules_2026_Edited.csv", 'r', newline = "")
 file = csv.reader(source)
 next(file)
 
-council_ids = [i for i in range(sum(1 for row in file))]
-houses = [i for i in range(1,7)] # At some point we need to specify which numbers correlate to which houses
-parties = [i for i in range(7)] # For the Open House round, there are six parties
+council_ids = [i for i in range(1, sum(1 for row in file)+1)]
+houses = [i for i in range(1,7)]
+parties = [i for i in range(1,7)] # For the Open House round, there are six parties
+
+max_num = sum(1 for row in file) / 6 + sum(1 for row in file) / 60
 
 matches = list(itertools.product(council_ids, houses)) # List of each combination of potential new member and house
 
@@ -34,18 +36,20 @@ for pnm in council_ids :
         prob.addConstraint(plp.lpSum(all_houses_one_party) == 1)
 
 # The number of PNMS at each house in each party is at most 40
-for party in parties:
-    for house in houses:
+for house in houses:
+    for party in parties:
         all_pnms_one_house_one_party = [vars[(pnm,house),party] for pnm in council_ids]
-        prob.addConstraint(plp.lpSum(all_pnms_one_house_one_party) <= 40)
+        prob.addConstraint(plp.lpSum(all_pnms_one_house_one_party) <= max_num)
 
 prob.solve()
 
-with open("Scheduled_Open_House_1.0", "w", newline="") as f:
+chapters = ["Alpha Delta Pi", "Chi Omega", "Delta Society", "Kappa Alpha Theta", "Kappa Kappa Gamma", "Pi Beta Phi"]
+
+with open("Scheduled_Open_House_2.0.csv", "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(["Council ID", "Party 1", "Party 2", "Party 3", "Party 4", "Party 5", "Party 6"])
     for (pnm,house), party in vars:
         if vars[(pnm,house), party].varValue > 0.5:
-            pass
+            writer.writerow([pnm, chapters[house-1], party])
 
 source.close()
