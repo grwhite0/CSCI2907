@@ -8,7 +8,7 @@ import csv
 # Input should be a csv of information on potential new members where the first column is a unique Council ID
 # We should change this to whatever you're actually going to upload to it, just a list of names with IDs?
 
-source = open("PNM_Schedules_Edited.csv", 'r', newline = "")
+source = open("C:/Users/gabri/Downloads/PNM_Schedules_Edited.csv", 'r', newline = "")
 file = csv.reader(source)
 next(file)
 
@@ -23,9 +23,9 @@ matches = []
 for i in range(len(council_ids)):
     matches += itertools.product([council_ids[i]],file[i])
 
-prob = plp.LpProblem("Pref_Scheduler", plp.LpMinimize)
+prob = plp.LpProblem("Sisterhood_Scheduler", plp.LpMinimize)
 
-vars = prob.add_variable_dict("x", (matches, parties), cat=plp.LpBinary)
+vars = plp.LpVariable.dicts("x", (matches, parties), cat=plp.LpBinary)
     
 # PNM does not visit any house more than once
 for pnm, house in matches:                                                  # For every match
