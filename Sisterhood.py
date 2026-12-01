@@ -12,45 +12,66 @@ source = open("PNM_Schedules_Edited.csv", 'r', newline = "")
 file = csv.reader(source)
 next(file)
 
-council_ids = [i for i in range(1, sum(1 for row in file)+1)]
-houses = [i for i in range(1,7)]
-parties = [i for i in range(1,5)] # For the S&P round, there are four parties
+num_pnms = sum(1 for row in file)
+target = 45
 
-# Can we count how many instances a sorority is listed and then divide by four and add like 5?
-max_num = 50
+council_ids = [line.pop(0) for line in file]
+parties = [i for i in range(1,5)]
 
-matches = list(itertools.product(council_ids, houses)) # List of each combination of potential new member and house
+matches = []
 
-prob = plp.LpProblem("Sisterhood_Scheduler", plp.LpMaximize)
+for i in range(len(council_ids)):
+    matches += itertools.product([council_ids[i]],file[i])
+
+prob = plp.LpProblem("Pref_Scheduler", plp.LpMinimize)
 
 vars = prob.add_variable_dict("x", (matches, parties), cat=plp.LpBinary)
-
+    
 # PNM does not visit any house more than once
-for pnm, house in matches :                                                 # For every match
-    one_house_all_parties  = [vars[(pnm,house),party] for party in parties] # A list of variables of that match at every round
+for pnm, house in matches:                                                  # For every match
+    one_house_all_parties = [vars[(pnm,house),party] for party in parties] # A list of variables of that match at every round
     prob.addConstraint(plp.lpSum(one_house_all_parties) == 1)               # The sum of that list equals 1
 
 # PNM does not visit more than one house at a time
 for pnm in council_ids :
     for party in parties :
-        all_houses_one_party = [vars[(pnm,house),party] for house in houses]
+        all_houses_one_party = []
+        for key in vars:
+            if key[0][0] == pnm and key[1] == party:
+                all_houses_one_party.append(vars[key])
         prob.addConstraint(plp.lpSum(all_houses_one_party) == 1)
-
-# The number of PNMS at each house in each party is at most 50
-for house in houses:
-    for party in parties:
-        all_pnms_one_house_one_party = [vars[(pnm,house),party] for pnm in council_ids]
-        prob.addConstraint(plp.lpSum(all_pnms_one_house_one_party) <= max_num)
-
-prob.solve()
 
 chapters = ["Alpha Delta Pi", "Chi Omega", "Delta Society", "Kappa Alpha Theta", "Kappa Kappa Gamma", "Pi Beta Phi"]
 
-with open("Scheduled_Open_House_2.0.csv", "w", newline="") as f:
+count = {}
+for house in chapters:
+    for party in parties:
+        count[house, party] = plp.lpSum(
+            var for ((pnm,h),p), var in vars.items() if h == house and p == party
+        )
+        
+high = plp.LpVariable.dicts("high", chapters, lowBound = 0, cat=plp.LpInteger)
+low = plp.LpVariable.dicts("low", chapters, lowBound = 0, cat=plp.LpInteger)
+
+for house in chapters:
+    for party in parties:
+        prob.addConstraint(high[house] >= count[house, party])
+        prob.addConstraint(low[house] <= count[house, party])
+
+prob.setObjective(plp.lpSum(high[house] - low[house] for house in chapters))
+
+prob.solve()
+
+schedule = {pnm: [None]*4 for pnm in council_ids}
+
+for (pnm, house), party in vars:
+    if vars[(pnm, house), party].varValue > 0.5:
+        schedule[pnm][party-1] = house
+
+with open("Scheduled_SP_1.0.csv", "w", newline="") as f:
     writer = csv.writer(f)
-    writer.writerow(["Council ID", "Party 1", "Party 2", "Party 3", "Party 4"])
-    for (pnm,house), party in vars:
-        if vars[(pnm,house), party].varValue > 0.5:
-            writer.writerow([pnm, chapters[house-1], party])
+    writer.writerow(["Council ID"] + [f"Party {i}" for i in parties])
+    for pnm in council_ids:
+        writer.writerow([pnm] + schedule[pnm])
 
 source.close()
