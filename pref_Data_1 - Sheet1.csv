@@ -1,0 +1,220 @@
+Council ID,HOUSE 1,HOUSE 2
+1,Chi Omega,Kappa Kappa Gamma
+2,Alpha Delta Pi,break
+3,Delta Society,Pi Beta Phi
+4,Kappa Alpha Theta,Chi Omega
+5,break,Alpha Delta Pi
+6,Pi Beta Phi,Kappa Kappa Gamma
+7,Delta Society,Kappa Alpha Theta
+8,Chi Omega,break
+9,Alpha Delta Pi,Delta Society
+10,Kappa Kappa Gamma,Pi Beta Phi
+11,Kappa Alpha Theta,Alpha Delta Pi
+12,Delta Society,break
+13,Pi Beta Phi,Chi Omega
+14,Kappa Kappa Gamma,Kappa Alpha Theta
+15,Alpha Delta Pi,Chi Omega
+16,break,Pi Beta Phi
+17,Delta Society,Kappa Kappa Gamma
+18,Chi Omega,Kappa Alpha Theta
+19,Pi Beta Phi,Alpha Delta Pi
+20,Kappa Kappa Gamma,break
+21,Delta Society,Chi Omega
+22,Alpha Delta Pi,Kappa Alpha Theta
+23,Pi Beta Phi,Delta Society
+24,Chi Omega,Kappa Kappa Gamma
+25,Kappa Alpha Theta,break
+26,Alpha Delta Pi,Pi Beta Phi
+27,Kappa Kappa Gamma,Delta Society
+28,Chi Omega,Alpha Delta Pi
+29,break,Kappa Alpha Theta
+30,Pi Beta Phi,Chi Omega
+31,Delta Society,Kappa Kappa Gamma
+32,Alpha Delta Pi,break
+33,Kappa Alpha Theta,Pi Beta Phi
+34,Chi Omega,Delta Society
+35,Kappa Kappa Gamma,Alpha Delta Pi
+36,Pi Beta Phi,Kappa Alpha Theta
+37,Delta Society,break
+38,Chi Omega,Kappa Kappa Gamma
+39,Alpha Delta Pi,Pi Beta Phi
+40,Kappa Alpha Theta,Delta Society
+41,break,Chi Omega
+42,Kappa Kappa Gamma,Alpha Delta Pi
+43,Pi Beta Phi,Delta Society
+44,Chi Omega,Kappa Alpha Theta
+45,Alpha Delta Pi,Kappa Kappa Gamma
+46,Delta Society,Pi Beta Phi
+47,Kappa Alpha Theta,Chi Omega
+48,Alpha Delta Pi,break
+49,Kappa Kappa Gamma,Pi Beta Phi
+50,Delta Society,Alpha Delta Pi
+51,Chi Omega,Kappa Alpha Theta
+52,Pi Beta Phi,break
+53,Kappa Kappa Gamma,Delta Society
+54,Alpha Delta Pi,Chi Omega
+55,Kappa Alpha Theta,Pi Beta Phi
+56,Delta Society,Kappa Kappa Gamma
+57,break,Alpha Delta Pi
+58,Chi Omega,Pi Beta Phi
+59,Kappa Alpha Theta,Delta Society
+60,Kappa Kappa Gamma,Chi Omega
+61,Alpha Delta Pi,break
+62,Pi Beta Phi,Kappa Alpha Theta
+63,Delta Society,Alpha Delta Pi
+64,Chi Omega,Kappa Kappa Gamma
+65,Kappa Alpha Theta,Pi Beta Phi
+66,Alpha Delta Pi,Delta Society
+67,break,Chi Omega
+68,Kappa Kappa Gamma,Kappa Alpha Theta
+69,Pi Beta Phi,Alpha Delta Pi
+70,Delta Society,Chi Omega
+71,Kappa Alpha Theta,break
+72,Alpha Delta Pi,Kappa Kappa Gamma
+73,Pi Beta Phi,Delta Society
+74,Chi Omega,Kappa Alpha Theta
+75,Kappa Kappa Gamma,Alpha Delta Pi
+76,Delta Society,Pi Beta Phi
+77,break,Kappa Alpha Theta
+78,Chi Omega,Alpha Delta Pi
+79,Kappa Kappa Gamma,Pi Beta Phi
+80,Delta Society,break
+81,Kappa Alpha Theta,Chi Omega
+82,Alpha Delta Pi,Kappa Kappa Gamma
+83,Pi Beta Phi,Delta Society
+84,Chi Omega,Alpha Delta Pi
+85,Kappa Kappa Gamma,Kappa Alpha Theta
+86,Delta Society,Pi Beta Phi
+87,Alpha Delta Pi,break
+88,Chi Omega,Kappa Kappa Gamma
+89,Kappa Alpha Theta,Delta Society
+90,Pi Beta Phi,Alpha Delta Pi
+91,Delta Society,Chi Omega
+92,Kappa Kappa Gamma,break
+93,Alpha Delta Pi,Kappa Alpha Theta
+94,Pi Beta Phi,Chi Omega
+95,Delta Society,Kappa Kappa Gamma
+96,Kappa Alpha Theta,Alpha Delta Pi
+97,Chi Omega,Pi Beta Phi
+98,break,Delta Society
+99,Kappa Kappa Gamma,Chi Omega
+100,Alpha Delta Pi,Pi Beta Phi
+101,Kappa Alpha Theta,Delta Society
+102,Chi Omega,break
+103,Pi Beta Phi,Kappa Kappa Gamma
+104,Delta Society,Alpha Delta Pi
+105,Kappa Alpha Theta,Chi Omega
+106,Kappa Kappa Gamma,Pi Beta Phi
+107,Alpha Delta Pi,Delta Society
+108,Chi Omega,Kappa Alpha Theta
+109,break,Kappa Kappa Gamma
+110,Pi Beta Phi,Alpha Delta Pi
+111,Delta Society,Chi Omega
+112,Kappa Alpha Theta,Pi Beta Phi
+113,Kappa Kappa Gamma,Delta Society
+114,Alpha Delta Pi,Chi Omega
+115,Pi Beta Phi,break
+116,Kappa Alpha Theta,Kappa Kappa Gamma
+117,Delta Society,Alpha Delta Pi
+118,Chi Omega,Pi Beta Phi
+119,Kappa Kappa Gamma,Kappa Alpha Theta
+120,Alpha Delta Pi,Delta Society
+121,break,Chi Omega
+122,Pi Beta Phi,Kappa Kappa Gamma
+123,Kappa Alpha Theta,Alpha Delta Pi
+124,Delta Society,Chi Omega
+125,Kappa Kappa Gamma,Pi Beta Phi
+126,Alpha Delta Pi,Kappa Alpha Theta
+127,Chi Omega,break
+128,Pi Beta Phi,Delta Society
+129,Kappa Kappa Gamma,Alpha Delta Pi
+130,Delta Society,Kappa Alpha Theta
+131,Chi Omega,Pi Beta Phi
+132,Alpha Delta Pi,Kappa Kappa Gamma
+133,Kappa Alpha Theta,break
+134,Pi Beta Phi,Chi Omega
+135,Delta Society,Alpha Delta Pi
+136,Kappa Kappa Gamma,Kappa Alpha Theta
+137,Chi Omega,Pi Beta Phi
+138,Alpha Delta Pi,Delta Society
+139,break,Kappa Kappa Gamma
+140,Kappa Alpha Theta,Chi Omega
+141,Pi Beta Phi,Alpha Delta Pi
+142,Delta Society,Kappa Kappa Gamma
+143,Chi Omega,Kappa Alpha Theta
+144,Alpha Delta Pi,Pi Beta Phi
+145,Kappa Kappa Gamma,break
+146,Delta Society,Chi Omega
+147,Kappa Alpha Theta,Alpha Delta Pi
+148,Pi Beta Phi,Kappa Kappa Gamma
+149,Chi Omega,Delta Society
+150,Alpha Delta Pi,Kappa Alpha Theta
+151,Pi Beta Phi,break
+152,Kappa Kappa Gamma,Chi Omega
+153,Delta Society,Alpha Delta Pi
+154,Kappa Alpha Theta,Pi Beta Phi
+155,Chi Omega,Kappa Kappa Gamma
+156,Alpha Delta Pi,Delta Society
+157,break,Kappa Alpha Theta
+158,Pi Beta Phi,Chi Omega
+159,Kappa Kappa Gamma,Alpha Delta Pi
+160,Delta Society,Pi Beta Phi
+161,Kappa Alpha Theta,Chi Omega
+162,Alpha Delta Pi,break
+163,Chi Omega,Kappa Kappa Gamma
+164,Pi Beta Phi,Delta Society
+165,Kappa Alpha Theta,Alpha Delta Pi
+166,Kappa Kappa Gamma,Chi Omega
+167,Delta Society,break
+168,Alpha Delta Pi,Pi Beta Phi
+169,Chi Omega,Kappa Alpha Theta
+170,Kappa Kappa Gamma,Delta Society
+171,Pi Beta Phi,Alpha Delta Pi
+172,break,Chi Omega
+173,Kappa Alpha Theta,Kappa Kappa Gamma
+174,Delta Society,Pi Beta Phi
+175,Alpha Delta Pi,Chi Omega
+176,Kappa Kappa Gamma,Kappa Alpha Theta
+177,Pi Beta Phi,Delta Society
+178,Chi Omega,Alpha Delta Pi
+179,break,Kappa Kappa Gamma
+180,Kappa Alpha Theta,Pi Beta Phi
+181,Delta Society,Chi Omega
+182,Alpha Delta Pi,Kappa Kappa Gamma
+183,Pi Beta Phi,Kappa Alpha Theta
+184,Chi Omega,Delta Society
+185,Kappa Kappa Gamma,Alpha Delta Pi
+186,break,Pi Beta Phi
+187,Kappa Alpha Theta,Chi Omega
+188,Delta Society,Kappa Kappa Gamma
+189,Alpha Delta Pi,Pi Beta Phi
+190,Chi Omega,Kappa Alpha Theta
+191,Kappa Kappa Gamma,Delta Society
+192,Pi Beta Phi,Alpha Delta Pi
+193,Delta Society,Chi Omega
+194,Kappa Alpha Theta,break
+195,Alpha Delta Pi,Kappa Kappa Gamma
+196,Pi Beta Phi,Delta Society
+197,Chi Omega,Alpha Delta Pi
+198,Kappa Kappa Gamma,Kappa Alpha Theta
+199,Delta Society,Pi Beta Phi
+200,Alpha Delta Pi,Chi Omega
+201,break,Kappa Alpha Theta
+202,Kappa Kappa Gamma,Pi Beta Phi
+203,Delta Society,Alpha Delta Pi
+204,Chi Omega,Kappa Kappa Gamma
+205,Pi Beta Phi,Kappa Alpha Theta
+206,Alpha Delta Pi,Delta Society
+207,Kappa Alpha Theta,Chi Omega
+208,Kappa Kappa Gamma,Pi Beta Phi
+209,Delta Society,Alpha Delta Pi
+210,Pi Beta Phi,break
+211,Chi Omega,Delta Society
+212,Alpha Delta Pi,Pi Beta Phi
+213,break,Kappa Kappa Gamma
+214,Kappa Kappa Gamma,Chi Omega
+215,Delta Society,Kappa Alpha Theta
+216,Pi Beta Phi,Alpha Delta Pi
+217,break,Chi Omega
+218,Kappa Alpha Theta,Delta Society
+219,Alpha Delta Pi,Kappa Kappa Gamma
